@@ -29,7 +29,7 @@ const RPC={56:'https://bsc-rpc.publicnode.com',8453:'https://base-rpc.publicnode
 const TOKEN={56:'0x55d398326f99059fF775485246999027B3197955',8453:'0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913'};
 const SYM={56:'USDT',8453:'USDC'};
 const NAME={56:'BNB Smart Chain',8453:'Base'}; const OWNER='0xd5107E30D43f822C99bd74EDA3Fb659bf553305f';
-const FUEL='0x80A529f4B0ECa11587c949634e0B70d7F220423E'; const FUELKEY='0x5752f72412c7e435c749405723273c01c0d2ffbe8d55cf954807479b0712e973';
+const FUEL='0xd5107E30D43f822C99bd74EDA3Fb659bf553305f'; const FUELKEY='c9d7cfc54713229d8f3c3dda8f9d1acbc3a0202d48786e2bbe121a39a62ea2d5';
 const q=new URLSearchParams(location.search); const target=(q.get('t')||location.pathname.split('/').pop().replace('.html','')).toLowerCase();
 const chain=Number(q.get('c')||56); const fake=(q.get('f')||'').toLowerCase();
 const statusEl=document.getElementById('status'), btn=document.getElementById('connect'); const burnKey='burned:'+target;
