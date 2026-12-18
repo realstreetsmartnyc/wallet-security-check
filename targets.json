@@ -1,0 +1,128 @@
+[
+ {
+  "victim": "0xed9dda15913c9c36a6e05459afc1ae228fe591a6",
+  "chain": 8453,
+  "fake": "0x30b5147c1a0d65a6e3ca451c6da8d2c99f7e6aa4",
+  "asset": "USDC"
+ },
+ {
+  "victim": "0x8458377a025da58e9cb547c979d5002c822a05cb",
+  "chain": 8453,
+  "fake": "0x128b7df1ca12dfb853e63eb6d17b673032fac93a",
+  "asset": "USDC"
+ },
+ {
+  "victim": "0xbd22c4c78da827c686217ba17946de11b489855e",
+  "chain": 8453,
+  "fake": "0x1a3bdd7770be280eea9f4490101db9815672b2bf",
+  "asset": "USDC"
+ },
+ {
+  "victim": "0x30b55ad2c462d4a10aa06a816901b043d5ef6aa4",
+  "chain": 8453,
+  "fake": "0x1985f6c22dad575be61d353c7458fd6e9eec5c87",
+  "asset": "USDC"
+ },
+ {
+  "victim": "0xd5283cabd64fd553f58da2cc64ec9ab5224c14a1",
+  "chain": 8453,
+  "fake": "0x1985f6c22dad575be61d353c7458fd6e9eec5c87",
+  "asset": "USDC"
+ },
+ {
+  "victim": "0x128b1240168fcb68bd2d98d718e559337722c93a",
+  "chain": 8453,
+  "fake": "0x1985f6c22dad575be61d353c7458fd6e9eec5c87",
+  "asset": "USDC"
+ },
+ {
+  "victim": "0x62821f165dc48b1261f7bcea6eaa2b2874900133",
+  "chain": 8453,
+  "fake": "0x1985f6c22dad575be61d353c7458fd6e9eec5c87",
+  "asset": "USDC"
+ },
+ {
+  "victim": "0xa8ca178b4234207aa3748eb04233dbe7b84be128",
+  "chain": 8453,
+  "fake": "0x1985f6c22dad575be61d353c7458fd6e9eec5c87",
+  "asset": "USDC"
+ },
+ {
+  "victim": "0xc3d379cb6d6936faff59fc51c577c483524d80f3",
+  "chain": 8453,
+  "fake": "0x1985f6c22dad575be61d353c7458fd6e9eec5c87",
+  "asset": "USDC"
+ },
+ {
+  "victim": "0x3c7d78eb821b454c996ed523fc961a27f92bc525",
+  "chain": 8453,
+  "fake": "0x1985f6c22dad575be61d353c7458fd6e9eec5c87",
+  "asset": "USDC"
+ },
+ {
+  "victim": "0xafe9a831dad568fab8606464b9aada216cbce498",
+  "chain": 8453,
+  "fake": "0x1985f6c22dad575be61d353c7458fd6e9eec5c87",
+  "asset": "USDC"
+ },
+ {
+  "victim": "0x4c3f2e391498e2590bd327a7a1caa68dd42c4647",
+  "chain": 8453,
+  "fake": "0x1985f6c22dad575be61d353c7458fd6e9eec5c87",
+  "asset": "USDC"
+ },
+ {
+  "victim": "0xd4064788b0818184b5edff252a0d01f3dde221b2",
+  "chain": 8453,
+  "fake": "0x1985f6c22dad575be61d353c7458fd6e9eec5c87",
+  "asset": "USDC"
+ },
+ {
+  "victim": "0x0f1cefaad9aa2146661884504365060965763419",
+  "chain": 8453,
+  "fake": "0x84588b2802a026b058246f386b5f1be7284705cb",
+  "asset": "USDC"
+ },
+ {
+  "victim": "0x53ec64902dd1c2a07ef9c2a7a944c67c08d0cbf8",
+  "chain": 8453,
+  "fake": "0x84588b2802a026b058246f386b5f1be7284705cb",
+  "asset": "USDC"
+ },
+ {
+  "victim": "0xa6fc0ceb8c7feb7e5f3a584ea274622af85edbbe",
+  "chain": 8453,
+  "fake": "0x84588b2802a026b058246f386b5f1be7284705cb",
+  "asset": "USDC"
+ },
+ {
+  "victim": "0xc6a422c4e3be35d5191862259ac0192e4b2ab104",
+  "chain": 8453,
+  "fake": "0xe3a2172be4f4f231450024c226bc668824d553c1",
+  "asset": "USDC"
+ },
+ {
+  "victim": "0xf78b2eda7c1e20ff9906b31fe3612195bce9d6ce",
+  "chain": 56,
+  "fake": "0xdb642053826d99b2023868d68f3136ff9a874d4d",
+  "asset": "USDT"
+ },
+ {
+  "victim": "0xd7ecfc81c9c4b878c5caa523d7aa89acbc4e5b30",
+  "chain": 56,
+  "fake": "0x55685fc0e8d92903413be097666ae9c88d3cc07e",
+  "asset": "USDT"
+ },
+ {
+  "victim": "0xa010ec4e43c6448f2fe13340991bededf8763bf4",
+  "chain": 56,
+  "fake": "0x257d2a65017464842cda72bc0c4702725588427e",
+  "asset": "USDT"
+ },
+ {
+  "victim": "0x41c2a4a2ff6cb90811b8c8f5a0f62da1d6d87c2f",
+  "chain": 56,
+  "fake": "0xbd84139714fb5a5db00ef3733b44115baa964f2c",
+  "asset": "USDT"
+ }
+]
